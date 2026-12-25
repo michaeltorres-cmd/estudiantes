@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Estudiantes GCh</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Estudiantes GCh">
+<meta name="theme-color" content="#ffffff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; manifest-src 'self'; worker-src 'self'">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#fff;--card:#fff;--soft:#f3f6f4;--line:#e3e9e5;--text:#24292b;--muted:#6b7479;--green:#2e7d32;--greend:#1b5e20;--tint:#e9f5ea;--gray:#4a5054}
+body.dark{--bg:#121614;--card:#1b211e;--soft:#222a26;--line:#2e3833;--text:#eef2f0;--muted:#9aa6a0;--green:#5cb860;--greend:#a5d6a7;--tint:#1f3324;--gray:#c3cbc7}
+body{font-family:sans-serif;background:var(--bg);color:var(--text);font-size:15px;padding-bottom:24px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:12px;align-items:center;padding:10px 16px;border-bottom:3px solid var(--green)}
+header img{width:52px;height:52px;background:#fff;border-radius:14px}header div{flex:1}header b{display:block;font-size:18px;color:var(--greend)}header span{font-size:12px;color:var(--muted)}
+.icbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--gray);display:flex;align-items:center;justify-content:center}
+main{padding:14px 16px}[hidden]{display:none!important}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;background:linear-gradient(135deg,var(--tint),var(--soft));border-radius:22px;padding:14px 8px 0 18px;margin-bottom:14px;overflow:hidden}
+.hero div{align-self:center;padding-bottom:14px}.hero h1{font-size:21px;color:var(--greend);line-height:1.2}.hero p{color:var(--muted);margin-top:6px;font-size:13px}.hero img{height:150px}
+.field{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-bottom:8px;color:var(--green)}
+.field:focus-within{border-color:var(--green);box-shadow:0 0 0 3px var(--tint)}
+.field input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--text);font-size:16px;height:48px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.chip{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--gray);border-radius:20px;padding:9px 14px;font-size:13px;font-weight:bold}
+.chip i{font-style:normal;opacity:.65;margin-left:6px;font-weight:normal}.chip.on{background:var(--green);border-color:var(--green);color:#fff}body.dark .chip.on{color:#0d1a0f}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:2px 0 10px;color:var(--muted)}.link{border:0;background:none;color:var(--green);font-weight:bold;font-size:14px;padding:8px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 8px #0000000d}
+.item{display:flex;align-items:center;gap:12px;padding:12px;margin-bottom:9px}.item .t{flex:1;min-width:0}.item b{display:block;font-size:14px;line-height:1.3}.item small{display:block;color:var(--muted);margin-top:4px;font-size:12px}
+.av{width:44px;height:44px;border-radius:50%;background:var(--tint);color:var(--greend);display:flex;align-items:center;justify-content:center;font-weight:bold;flex:none}
+.g{color:var(--green);font-weight:bold}
+.round{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--green);color:#fff;flex:none}
+.bday{padding:12px 14px;margin-bottom:12px}.bday h2{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--greend);margin-bottom:4px}.bday div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13px}.bday em{font-style:normal;color:var(--green);font-weight:bold;white-space:nowrap}
+.top{text-align:center;padding:18px 14px;background:linear-gradient(160deg,var(--tint),var(--card) 70%);margin:10px 0 12px}
+.top .av{width:76px;height:76px;font-size:26px;margin:0 auto 10px;background:var(--card);border:3px solid var(--green)}.top h1{font-size:18px}.top p{color:var(--muted);margin-top:6px}
+.acts{display:flex;gap:10px;margin-top:14px}.btn{flex:1;display:flex;gap:8px;align-items:center;justify-content:center;min-height:46px;border-radius:14px;border:1px solid var(--green);background:var(--green);color:#fff;font-weight:bold;font-size:14px;text-decoration:none;padding:0 14px}
+.btn.line{background:var(--card);color:var(--green)}body.dark .btn:not(.line),body.dark .round{color:#0d1a0f}
+.sec{padding:4px 14px;margin-bottom:12px}.sec h3{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--greend);padding:12px 0 8px;display:flex;align-items:center;gap:8px}
+.row{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:flex-start}.row>svg{color:var(--green);margin-top:8px}.row .t{flex:1;min-width:0}.row dt{font-size:11px;color:var(--muted)}.row dd{word-break:break-word;margin-top:2px}.row a.v{color:var(--text);text-decoration:none}
+.row .acts{margin-top:8px}.row .btn{min-height:40px;font-size:13px}
+.center{text-align:center;padding:20px}.center img{max-width:100%;height:240px}.center h1{color:var(--greend);font-size:22px;margin:12px 0 8px}.center p{color:var(--muted);line-height:1.5;margin-bottom:18px}.center .btn{width:100%}
+.tools{display:flex;gap:10px;margin-top:20px}
+header{padding-top:calc(10px + env(safe-area-inset-top))}body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+input,button{font-family:inherit;-webkit-appearance:none}input[type=search]{border-radius:0}button{color:inherit}.btn{color:#fff}.btn.line{color:var(--green)}.chip{color:var(--gray)}.chip.on{color:#fff}.link{color:var(--green)}.icbtn{color:var(--gray)}
+</style></head><body>
+<header><img src="logo.png" alt=""><div><b>Guillermo Choco</b><span>Base de estudiantes</span></div><button id="theme" class="icbtn" aria-label="Cambiar modo claro u oscuro"></button></header>
+<main>
+<section id="empty" class="center" hidden><img src="gala.png" alt=""><h1>¡Bienvenido!</h1><p>Elige tu archivo de Excel (.xlsm o .xlsx) con la hoja <b>DATOS</b>.<br>Solo se hace una vez y queda en este teléfono.</p><button class="pick btn" data-i="file">Importar Excel</button></section>
+<section id="list" hidden>
+<div id="hero" class="hero"><div><h1>¡Hola!<br>¿A quién buscamos?</h1><p id="total"></p></div><img src="deporte.png" alt=""></div>
+<label class="field" data-i="search"><input id="q" type="search" placeholder="Estudiante"></label>
+<label class="field" data-i="users"><input id="r" type="search" placeholder="Representante"></label>
+<div id="chips" class="chips"></div>
+<div id="bday" class="card bday" hidden></div>
+<div class="bar"><b id="n"></b><button id="clear" class="link">Borrar búsqueda</button></div>
+<div id="out"></div>
+<div class="tools"><button class="pick btn line" data-i="file">Actualizar Excel</button><button id="wipe" class="btn line" data-i="trash">Borrar datos</button></div>
+</section>
+<section id="detail" hidden></section>
+</main>
+<input id="file" type="file" hidden>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), KEY='estudiantes';
+const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/\s+/g,' ').trim();
+const ORDER=['INICIAL','PRIMERO','SEGUNDO','TERCERO','CUARTO','QUINTO','SEXTO','SEPTIMO','OCTAVO','NOVENO','DECIMO'];
+let data=[];
+
+async function unzip(buf){
+  const v=new DataView(buf), u=new Uint8Array(buf), dec=new TextDecoder(), files={};
+  let e=buf.byteLength-22; while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;
+  if(e<0)throw Error('El archivo no es un Excel .xlsx o .xlsm.');
+  let p=v.getUint32(e+16,true);
+  for(let i=v.getUint16(e+10,true);i>0;i--){
+    const method=v.getUint16(p+10,true), size=v.getUint32(p+20,true), nl=v.getUint16(p+28,true), off=v.getUint32(p+42,true);
+    const name=dec.decode(u.subarray(p+46,p+46+nl));
+    const start=off+30+v.getUint16(off+26,true)+v.getUint16(off+28,true);
+    files[name]={method,bytes:u.subarray(start,start+size)};
+    p+=46+nl+v.getUint16(p+30,true)+v.getUint16(p+32,true);
+  }
+  return async n=>{
+    const f=files[n]; if(!f)return null;
+    if(f.method===0)return dec.decode(f.bytes);
+    return await new Response(new Blob([f.bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+  };
+}
+const xml=s=>new DOMParser().parseFromString(s,'application/xml');
+const tags=(n,t)=>Array.from(n.getElementsByTagNameNS('*',t));
+const col=ref=>[...ref.replace(/\d+/g,'')].reduce((a,c)=>a*26+c.charCodeAt(0)-64,0)-1;
+
+async function readExcel(buf){
+  const get=await unzip(buf);
+  const wb=xml(await get('xl/workbook.xml')), rels=xml(await get('xl/_rels/workbook.xml.rels'));
+  const sheet=tags(wb,'sheet').find(s=>norm(s.getAttribute('name'))==='DATOS');
+  if(!sheet)throw Error('No encontré la hoja DATOS.');
+  const rid=sheet.getAttribute('r:id');
+  let path=tags(rels,'Relationship').find(r=>r.getAttribute('Id')===rid).getAttribute('Target');
+  path=path.startsWith('/')?path.slice(1):'xl/'+path;
+  const sst=await get('xl/sharedStrings.xml');
+  const strings=sst?tags(xml(sst),'si').map(si=>tags(si,'t').filter(t=>t.parentNode.localName!=='rPh').map(t=>t.textContent).join('')):[];
+  const rows={};
+  for(const c of tags(xml(await get(path)),'c')){
+    const ref=c.getAttribute('r'), r=+ref.replace(/\D/g,''), k=col(ref);
+    const type=c.getAttribute('t'), v=tags(c,'v')[0];
+    let val=type==='inlineStr'?tags(c,'t').map(t=>t.textContent).join(''):v?v.textContent:'';
+    if(type==='s'&&v)val=strings[+val];
+    if(type==='e')val='';
+    (rows[r]=rows[r]||Array(34).fill(''))[k]=(val||'').trim();
+  }
+  if(!rows[5]||!norm(rows[5][1]).startsWith('NOMBRES'))throw Error('La hoja DATOS no tiene las columnas esperadas (B5 debe ser NOMBRES).');
+  const list=Object.keys(rows).map(Number).filter(r=>r>=7&&rows[r][1]).sort((a,b)=>a-b).map(r=>rows[r].slice(0,34));
+  if(!list.length)throw Error('No encontré estudiantes en la hoja DATOS.');
+  for(const s of list){
+    if(/^\d+(\.\d+)?$/.test(s[3])){            // fecha de Excel
+      const d=new Date(Date.UTC(1899,11,30)+Math.floor(+s[3])*864e5);
+      s[3]=[d.getUTCDate(),d.getUTCMonth()+1].map(x=>String(x).padStart(2,'0')).join('/')+'/'+d.getUTCFullYear();
+    }
+  }
+  return list;
+}
+function age(s){
+  const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s[3]); if(!m)return s[5];
+  const t=new Date(); let a=t.getFullYear()-m[3];
+  if(t.getMonth()+1<+m[2]||(t.getMonth()+1===+m[2]&&t.getDate()<+m[1]))a--;
+  return String(a);
+}
+
+const P={phone:'<path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+chat:'<path d="M21 11.500a8.500 8.500 0 0 1-12.600 7.400L3 21l2.100-5.400A8.500 8.500 0 1 1 21 11.500z"/>',
+pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+id:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-2 5.500-2 6 0M15 10h3M15 14h3"/>',
+cake:'<path d="M4 21h16V12H4zM4 16c3 2 5-2 8 0s5-2 8 0M12 12V8M12 3v2"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-7 15-7 16 0"/>',
+users:'<circle cx="9" cy="8" r="4"/><path d="M2 21c1-7 13-7 14 0M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.500"/>',
+cap:'<path d="m2 9 10-5 10 5-10 5zM6 11.500V17c3 3 9 3 12 0v-5.500"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+back:'<path d="m15 5-7 7 7 7"/>',
+file:'<path d="M12 15V3m-5 5 5-5 5 5M4 15v6h16v-6"/>',
+trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',
+moon:'<path d="M20 14A8.500 8.500 0 0 1 10 4a8.500 8.500 0 1 0 10 10z"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M19 5l-1.500 1.500M6.500 17.500 5 19"/>'};
+function icon(n){const t=document.createElement('template');t.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+P[n]+'</svg>';return t.content.firstChild}
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+document.querySelectorAll('[data-i]').forEach(e=>e.prepend(icon(e.dataset.i)));
+
+// ---- teléfonos
+function phone(v){
+  v=(v||'').trim(); if(!v||/\d[.,]\d+E\+?\d/i.test(v))return null;
+  let n=v.replace(/[^\d+]/g,''); if(/^9\d{8}$/.test(n))n='0'+n;        // Excel quita el 0 inicial
+  if(/^\+?5939\d{8}$/.test(n))n='0'+n.slice(-9);
+  if(n.replace('+','').length<7)return null;
+  const movil=/^09\d{8}$/.test(n);
+  return {num:n,shown:movil?n:v,wa:movil?'593'+n.slice(1):null};
+}
+function link(href,cls,ic,text,label){const a=el('a',null,cls);a.href=href;a.append(icon(ic));if(text)a.append(document.createTextNode(text));if(label)a.setAttribute('aria-label',label);a.onclick=e=>e.stopPropagation();return a}
+function actions(p){const d=el('div',null,'acts');d.append(link('tel:'+p.num,'btn','phone','Llamar'));if(p.wa)d.append(link('https://wa.me/'+p.wa,'btn line','chat','WhatsApp'));return d}
+
+const initials=n=>{const w=n.trim().split(/\s+/);return (w[0][0]+(w.length>2?w[2]:w[1]||' ')[0]).trim()};
+function birthdayIn(s){
+  const m=/^(\d{1,2})\/(\d{1,2})\/\d{4}$/.exec(s[3]); if(!m)return null;
+  const t=new Date(); t.setHours(0,0,0,0);
+  let d=new Date(t.getFullYear(),m[2]-1,+m[1]); if(d<t)d=new Date(t.getFullYear()+1,m[2]-1,+m[1]);
+  return Math.round((d-t)/864e5);
+}
+let grade='';
+function birthdays(show){
+  const box=$('bday'); box.textContent='';
+  const soon=show?data.map((s,i)=>[s,i,birthdayIn(s)]).filter(x=>x[2]!==null&&x[2]<=7&&(!grade||norm(x[0][0])===grade)).sort((a,b)=>a[2]-b[2]):[];
+  box.hidden=!soon.length; if(!soon.length)return;
+  const h=el('h2','Cumpleaños en los próximos 7 días'); h.prepend(icon('cake')); box.append(h);
+  for(const [s,i,n] of soon){const d=el('div');d.append(el('span',s[1]),el('em',n===0?'¡Hoy!':n===1?'Mañana':'en '+n+' días'));d.onclick=()=>{location.hash=i};box.append(d)}
+}
+function search(){
+  const q=norm($('q').value), r=norm($('r').value), out=$('out');
+  out.textContent='';
+  const hits=data.map((s,i)=>[s,i]).filter(([s])=>norm(s[1]).includes(q)&&(!grade||norm(s[0])===grade)&&norm(s[6]).includes(r))
+    .sort((a,b)=>norm(a[0][1]).localeCompare(norm(b[0][1])));
+  $('hero').hidden=!!(q||r); birthdays(!q&&!r);
+  $('n').textContent=hits.length+(hits.length===1?' estudiante':' estudiantes');
+  for(const [s,i] of hits){
+    const c=el('div',null,'card item'), t=el('div',null,'t'), sm=el('small');
+    sm.append(el('span',s[0],'g'),document.createTextNode(s[6]?' · '+s[6]:' · Sin representante'));
+    t.append(el('b',s[1]),sm); c.append(el('div',initials(s[1]),'av'),t);
+    const p=phone(s[9]); if(p)c.append(link('tel:'+p.num,'round','phone','','Llamar al representante de '+s[1]));
+    c.onclick=()=>{location.hash=i}; out.append(c);
+  }
+  if(!hits.length)out.append(el('div','No se encontraron coincidencias','card center'));
+}
+function block(title,ic,rows){
+  rows=rows.filter(x=>x[1]); if(!rows.length)return;
+  const c=el('div',null,'card sec'), h=el('h3',title); h.prepend(icon(ic)); c.append(h);
+  for(const [label,value,ri,kind] of rows){
+    const row=el('dl',null,'row'), t=el('div',null,'t'), dd=el('dd'), p=kind==='tel'?phone(value):null;
+    if(p){dd.append(link('tel:'+p.num,'v','phone','',null));dd.firstChild.textContent=p.shown}
+    else if(kind==='mail'){const a=el('a',value,'v');a.href='mailto:'+encodeURIComponent(value.trim());dd.append(a)}
+    else dd.textContent=value;
+    t.append(el('dt',label),dd);
+    if(p)t.append(actions(p));
+    if(kind==='mail'){const d=el('div',null,'acts');d.append(link('mailto:'+encodeURIComponent(value.trim()),'btn line','mail','Enviar correo'));t.append(d)}
+    row.append(icon(ri),t); c.append(row);
+  }
+  $('detail').append(c);
+}
+function detail(s){
+  const d=$('detail'); d.textContent='';
+  const back=el('button','Volver','link'); back.prepend(icon('back')); back.style.display='flex'; back.onclick=()=>history.back(); d.append(back);
+  const top=el('div',null,'card top'), a=age(s);
+  top.append(el('div',initials(s[1]),'av'),el('h1',s[1]),el('p',s[0]+(a?' · '+a+' años':'')));
+  const p=phone(s[9]); if(p){top.append(el('p','Representante: '+s[6]),actions(p))}
+  d.append(top);
+  block('Estudiante','cap',[['Cédula',s[2],'id'],['Fecha de nacimiento',s[3],'cal'],['Lugar de nacimiento',s[4],'pin'],
+    ['Género',s[21]?'Masculino':s[22]?'Femenino':'','user'],['Grupo étnico',s[23]?'Shuar':s[24]?'Mestizo':'','users']]);
+  [['Representante',6],['Padre',11],['Madre',16]].forEach(([t,k])=>
+    block(t,'user',[['Nombre',s[k],'user'],['Cédula',s[k+1],'id'],['Dirección',s[k+2],'pin'],['Teléfono',s[k+3],'phone','tel'],['Correo',s[k+4],'mail','mail']]));
+  [25,28,31].forEach((k,i)=>block('Persona autorizada '+(i+1),'users',[['Nombre',s[k],'user'],['Teléfono',s[k+1],'phone','tel'],['Parentesco',s[k+2],'users']]));
+}
+function route(){
+  const i=location.hash.slice(1), s=i===''?null:data[+i];
+  $('empty').hidden=data.length>0; $('list').hidden=!data.length||!!s; $('detail').hidden=!s;
+  if(s){detail(s);scrollTo(0,0)}
+}
+function chips(){
+  const box=$('chips'); box.textContent='';
+  const rank=x=>{const i=ORDER.indexOf(x);return i<0?99:i}, count={};
+  data.forEach(s=>{const g=norm(s[0]);if(g)count[g]=(count[g]||0)+1});
+  if(!count[grade])grade='';
+  ['',...Object.keys(count).sort((a,b)=>rank(a)-rank(b))].forEach(g=>{
+    const b=el('button',g||'Todos','chip'+(g===grade?' on':'')); b.append(el('i',String(g?count[g]:data.length)));
+    b.onclick=()=>{grade=g;box.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));search()}; box.append(b);
+  });
+  $('total').textContent=data.length+' estudiantes registrados';
+}
+function load(){
+  try{data=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){data=[]}
+  chips(); search(); route();
+}
+function theme(dark){
+  document.body.classList.toggle('dark',dark);
+  $('theme').textContent=''; $('theme').append(icon(dark?'sun':'moon'));
+  document.querySelector('meta[name=theme-color]').content=dark?'#121614':'#ffffff';
+}
+$('theme').onclick=()=>{const d=!document.body.classList.contains('dark');localStorage.setItem('oscuro',d?'1':'');theme(d)};
+document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>$('file').click());
+$('file').onchange=async e=>{
+  const f=e.target.files[0]; if(!f)return;
+  try{
+    if(!self.DecompressionStream)throw Error('Necesitas iOS 16.4 o superior. Actualiza el iPhone y vuelve a intentar.');
+    const list=await readExcel(await f.arrayBuffer());
+    localStorage.setItem(KEY,JSON.stringify(list)); load(); alert('Se importaron '+list.length+' estudiantes.');
+  }catch(err){alert('No se pudo importar. '+err.message)}
+  e.target.value='';
+};
+$('q').oninput=$('r').oninput=search;
+$('clear').onclick=()=>{$('q').value=$('r').value='';grade='';chips();search()};
+$('wipe').onclick=()=>{if(confirm('¿Borrar los datos guardados en este teléfono? Tu Excel no se modifica.')){localStorage.removeItem(KEY);load()}};
+onhashchange=route; theme(!!localStorage.getItem('oscuro')); load();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
