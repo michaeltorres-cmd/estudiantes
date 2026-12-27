@@ -74,6 +74,7 @@ body.dark #gx{color:#dfe8e2}#gx svg{width:28px;height:28px}
 #tasks{max-width:720px;margin:0 auto}
 #game{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);box-sizing:border-box}
 #gx{top:10px}
+#gopen{margin-left:auto;background:none;border:0;width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;color:var(--muted);opacity:.75;cursor:pointer;flex:none}#gopen svg{width:22px;height:22px}#gopen+#theme{margin-left:0}
 header{padding-top:calc(10px + env(safe-area-inset-top))}body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 input,button{font-family:inherit;-webkit-appearance:none}input[type=search]{border-radius:0}button{color:inherit}.btn{color:#fff}.btn.line{color:var(--green)}.chip{color:var(--gray)}.chip.on{color:#fff}.link{color:var(--green)}.icbtn{color:var(--gray)}
 @media (min-width:900px){
@@ -94,7 +95,7 @@ main{max-width:1248px;margin:0 auto;padding:20px 24px}
 .item,.chip,.btn,.link,.icbtn,.bday div,.round{cursor:pointer}.item:hover{border-color:var(--green);background:var(--soft)}
 }
 </style></head><body>
-<header><img src="logo.png" alt=""><div><b>Guillermo Choco</b><span>Base de estudiantes</span></div><button id="theme" class="icbtn" aria-label="Cambiar modo claro u oscuro"></button></header>
+<header><img src="logo.png" alt=""><div><b>Guillermo Choco</b><span>Base de estudiantes</span></div><button id="gopen" data-i="game" aria-label="Juego" title="Juego"></button><button id="theme" class="icbtn" aria-label="Cambiar modo claro u oscuro"></button></header>
 <main>
 <section id="empty" class="center" hidden><img src="gala.png" alt=""><h1>¡Bienvenido!</h1><p>Elige tu archivo de Excel (.xlsm o .xlsx) con la hoja <b>DATOS</b>.<br>Solo se hace una vez y queda en este teléfono.</p><button class="pick btn" data-i="file">Importar Excel</button></section>
 <section id="list" hidden>
@@ -120,7 +121,7 @@ main{max-width:1248px;margin:0 auto;padding:20px 24px}
 <div class="bar"><span></span><button id="tclean" class="link" hidden>Limpiar completadas</button></div>
 </section>
 </main>
-<nav id="nav"><button data-go="" data-i="users">Estudiantes</button><button data-go="tareas" data-i="list">Tareas</button><button data-go="juego" data-i="game">Juego</button></nav>
+<nav id="nav"><button data-go="" data-i="users">Estudiantes</button><button data-go="tareas" data-i="list">Tareas</button></nav>
 <div id="game" hidden><div id="field"><canvas id="cv"></canvas><button id="gx" data-i="x" aria-label="Salir del juego"></button><div id="panel"></div></div></div>
 
 <input id="file" type="file" hidden>
@@ -317,6 +318,7 @@ function route(){
   if(tasks){renderTasks();scrollTo(0,0)}
   if(game)openGame(); else closeGame();
 }
+$('gopen').onclick=()=>{location.hash='juego'};
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go;scrollTo(0,0)});
 
 // ---- tareas del día (solo existe la lista de hoy)
@@ -380,9 +382,12 @@ const cv=$('cv'), cx=cv.getContext('2d'), crest=new Image(); crest.src='logo.png
 const G={w:0,h:0,state:'idle',score:0,best:+localStorage.getItem(RKEY)||0,x:0,y:0,vx:0,vy:0,px:0,pw:120,r:40,count:0,raf:0,last:0,keys:{},ball:null};
 const PH=26;
 const paddleY=()=>G.h-Math.max(70,G.h*.11);
-const level=()=>Math.floor(G.score/5);
-const speed=()=>Math.min(1+level()*.06,1.6);                 // más rápido cada 5 puntos, con tope
-const paddleW=()=>Math.max(90,Math.min(150,G.w*.3))*Math.max(.75,1-level()*.025);
+// dificultad: sube de forma continua, a los 50 puntos ya es difícil y en 80 llega a su tope
+const hard=()=>Math.min(G.score/50,1), extra=()=>Math.max(0,Math.min((G.score-50)/30,1));
+const speed=()=>G.h*(.68+.77*hard()+.15*extra());
+const paddleW=()=>Math.max(80,Math.min(160,G.w*(.32-.09*hard())));
+// dirección en ángulo respecto a la vertical; up = hacia arriba
+function aim(angle,up){const v=speed();G.vx=v*Math.sin(angle);G.vy=(up?-1:1)*v*Math.cos(angle)}
 function makeBall(){
   const d=G.r*2, k=Math.min(devicePixelRatio||1,2), c=document.createElement('canvas'); c.width=c.height=Math.ceil((d+12)*k);
   const g=c.getContext('2d'); g.scale(k,k); g.translate(G.r+6,G.r+6);
@@ -397,7 +402,7 @@ function size(){
   if(!r.width)return;
   G.w=r.width; G.h=r.height; cv.width=Math.round(G.w*k); cv.height=Math.round(G.h*k); cx.setTransform(k,0,0,k,0,0);
   G.r=Math.round(Math.max(30,Math.min(46,G.w*.11)));
-  if(ow){G.x*=G.w/ow;G.y*=G.h/oh;G.px*=G.w/ow}
+  if(ow){G.x*=G.w/ow;G.y*=G.h/oh;G.px*=G.w/ow;G.vx*=G.h/oh;G.vy*=G.h/oh}
   makeBall(); draw();
 }
 function draw(){
@@ -416,19 +421,20 @@ function draw(){
 }
 function clampPaddle(){G.px=Math.max(G.pw/2,Math.min(G.w-G.pw/2,G.px))}
 function step(dt){
-  const g=G.h*1.25, t=dt*speed(), top=paddleY();
-  const before=G.y+G.r, ox=G.x;
-  G.vy+=g*t; G.x+=G.vx*t; G.y+=G.vy*t;
+  const top=paddleY(), before=G.y+G.r, ox=G.x;
+  G.x+=G.vx*dt; G.y+=G.vy*dt;
   if(G.x<G.r){G.x=G.r;G.vx=Math.abs(G.vx)} if(G.x>G.w-G.r){G.x=G.w-G.r;G.vx=-Math.abs(G.vx)}
-  if(G.y<G.r+70&&G.vy<0){G.y=G.r+70;G.vy=0}
+  if(G.y<G.r){G.y=G.r;G.vy=Math.abs(G.vy)}                       // pared de arriba
   const after=G.y+G.r;
   if(G.vy>0&&before<=top&&after>=top){                       // cruza la plataforma en este paso: no puede atravesarla
     const hit=ox+(G.x-ox)*((top-before)/(after-before||1));
     if(Math.abs(hit-G.px)<=G.pw/2+G.r*.55){
       const off=Math.max(-1,Math.min(1,(hit-G.px)/(G.pw/2)));
-      G.y=top-G.r; G.vy=-Math.sqrt(2*g*G.h*.55);
-      G.vx=off*G.w*.55+(Math.random()-.5)*G.w*.18;
+      G.y=top-G.r;
       G.score++; if(G.score>G.best){G.best=G.score;try{localStorage.setItem(RKEY,G.best)}catch(e){}}
+      let ang=off*.85+(Math.random()-.5)*.35;
+      if(Math.abs(ang)<.17)ang=(Math.sign(ang)||1)*.17;           // nunca totalmente vertical
+      aim(Math.max(-.95,Math.min(.95,ang)),true);
       G.pw=paddleW(); clampPaddle();
     }
   }
@@ -444,7 +450,7 @@ function frame(now){
 }
 function run(){cancelAnimationFrame(G.raf);G.last=performance.now();G.raf=requestAnimationFrame(frame)}
 function start(){
-  G.score=0; G.pw=paddleW(); G.px=G.w/2; G.x=G.w/2; G.y=G.h*.22; G.vx=(Math.random()<.5?-1:1)*G.w*.12; G.vy=0;
+  G.score=0; G.pw=paddleW(); G.px=G.w/2; G.x=G.w/2; G.y=G.h*.22; aim((Math.random()<.5?-1:1)*(.25+Math.random()*.3),false);
   G.count=3; G.state='count'; $('panel').hidden=true; run();
 }
 function panel(title,lines,buttons){
