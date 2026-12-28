@@ -393,7 +393,11 @@ function makeBall(){
   const g=c.getContext('2d'); g.scale(k,k); g.translate(G.r+6,G.r+6);
   g.shadowColor='rgba(0,0,0,.22)'; g.shadowBlur=8; g.shadowOffsetY=3; g.fillStyle='#fff'; g.beginPath(); g.arc(0,0,G.r,0,7); g.fill();
   g.shadowColor='transparent';
-  if(crest.complete&&crest.naturalWidth){const s=d*.9;g.drawImage(crest,-s/2,-s/2,s,s)}
+  const ring=(radius,fill)=>{g.fillStyle=fill;g.beginPath();g.arc(0,0,radius,0,7);g.fill()};
+  const gold=g.createLinearGradient(-G.r,-G.r,G.r,G.r);                       // borde dorado con brillo
+  [[0,'#f8e39a'],[.25,'#c9961f'],[.48,'#fff3b8'],[.72,'#b8860b'],[1,'#e9c85a']].forEach(s=>gold.addColorStop(s[0],s[1]));
+  ring(G.r,gold); ring(G.r*.87,'#a97c14'); ring(G.r*.845,'#fff');
+  if(crest.complete&&crest.naturalWidth){const s=d*.8;g.drawImage(crest,-s/2,-s/2,s,s)}
   G.ball=c;
 }
 crest.onload=()=>{if(G.w){makeBall();draw()}};
@@ -401,7 +405,7 @@ function size(){
   const r=$('field').getBoundingClientRect(), k=Math.min(devicePixelRatio||1,2), ow=G.w, oh=G.h;
   if(!r.width)return;
   G.w=r.width; G.h=r.height; cv.width=Math.round(G.w*k); cv.height=Math.round(G.h*k); cx.setTransform(k,0,0,k,0,0);
-  G.r=Math.round(Math.max(30,Math.min(46,G.w*.11)));
+  G.r=Math.round(Math.max(30,Math.min(46,G.w*.11))*.75);   // bola 25% más pequeña
   if(ow){G.x*=G.w/ow;G.y*=G.h/oh;G.px*=G.w/ow;G.vx*=G.h/oh;G.vy*=G.h/oh}
   makeBall(); draw();
 }
