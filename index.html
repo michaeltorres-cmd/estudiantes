@@ -75,6 +75,7 @@ body.dark #gx{color:#dfe8e2}#gx svg{width:28px;height:28px}
 #game{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);box-sizing:border-box}
 #gx{top:10px}
 #gopen{margin-left:auto;background:none;border:0;width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;color:var(--muted);opacity:.75;cursor:pointer;flex:none}#gopen svg{width:22px;height:22px}#gopen+#theme{margin-left:0}
+html,body,#bday{scrollbar-width:none}::-webkit-scrollbar{display:none;width:0;height:0}
 header{padding-top:calc(10px + env(safe-area-inset-top))}body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 input,button{font-family:inherit;-webkit-appearance:none}input[type=search]{border-radius:0}button{color:inherit}.btn{color:#fff}.btn.line{color:var(--green)}.chip{color:var(--gray)}.chip.on{color:#fff}.link{color:var(--green)}.icbtn{color:var(--gray)}
 @media (min-width:900px){
@@ -436,9 +437,8 @@ function step(dt){
       const off=Math.max(-1,Math.min(1,(hit-G.px)/(G.pw/2)));
       G.y=top-G.r;
       G.score++; if(G.score>G.best){G.best=G.score;try{localStorage.setItem(RKEY,G.best)}catch(e){}}
-      let ang=off*.85+(Math.random()-.5)*.35;
-      if(Math.abs(ang)<.17)ang=(Math.sign(ang)||1)*.17;           // nunca totalmente vertical
-      aim(Math.max(-.95,Math.min(.95,ang)),true);
+      const side=Math.abs(off)>.15?Math.sign(off):(Math.sign(G.vx)||1);
+      aim(side*(.5+Math.abs(off)*.4+Math.random()*.15),true);      // siempre inclinada (29° a 60°): busca las paredes
       G.pw=paddleW(); clampPaddle();
     }
   }
@@ -454,7 +454,7 @@ function frame(now){
 }
 function run(){cancelAnimationFrame(G.raf);G.last=performance.now();G.raf=requestAnimationFrame(frame)}
 function start(){
-  G.score=0; G.pw=paddleW(); G.px=G.w/2; G.x=G.w/2; G.y=G.h*.22; aim((Math.random()<.5?-1:1)*(.25+Math.random()*.3),false);
+  G.score=0; G.pw=paddleW(); G.px=G.w/2; G.x=G.w/2; G.y=G.h*.22; aim((Math.random()<.5?-1:1)*(.5+Math.random()*.25),false);
   G.count=3; G.state='count'; $('panel').hidden=true; run();
 }
 function panel(title,lines,buttons){
